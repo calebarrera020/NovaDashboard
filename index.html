@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>NovaDashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <aside class="sidebar">
+
+            <button id="menuToggle">
+                  ☰
+            </button>
+
+            <h2>NovaDashboard</h2>
+
+            <ul>
+
+                <li>
+    <span>🏠</span>
+    <span class="menu-text">Dashboard</span>
+</li>
+
+<li>
+    <span>📊</span>
+    <span class="menu-text">Analytics</span>
+</li>
+
+<li>
+    <span>👥</span>
+    <span class="menu-text">Users</span>
+</li>
+
+<li>
+    <span>💰</span>
+    <span class="menu-text">Revenue</span>
+</li>
+
+<li>
+    <span>⚙️</span>
+    <span class="menu-text">Settings</span>
+</li>
+
+            </ul>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <h1>Welcome Back, Caleb 👋</h1>
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        placeholder="Search dashboard..."
+                    >
+
+                </div>
+
+                <div class="topbar-right">
+
+    <div class="user-profile">
+
+        <span class="avatar">
+            👨‍💻
+        </span>
+
+        <span>
+            Caleb
+        </span>
+
+    </div>
+
+    <button id="themeToggle">
+        🌙 Dark Mode
+    </button>
+
+</div>
+
+            </header>
+
+            <section class="cards">
+
+                <div class="card">
+                    <h3>💰 Total Revenue</h3>
+                    <p id="revenue">24500</p>
+                </div>
+
+                <div class="card">
+                    <h3>👥 Users</h3>
+                    <p id="users">1245</p>
+                </div>
+
+                <div class="card">
+                    <h3>📦 Orders</h3>
+                    <p id="orders">854</p>
+                </div>
+
+                <div class="card">
+                    <h3>📈 Growth</h3>
+                    <p id="growth">18%</p>
+                </div>
+
+            </section>
+
+            <section class="chart-container">
+
+                <div class="chart-card">
+
+                    <h2>Monthly Sales</h2>
+
+                    <canvas id="salesChart"></canvas>
+
+                </div>
+
+                <div class="chart-card">
+
+                    <h2>Device Usage</h2>
+
+                    <canvas id="deviceChart"></canvas>
+
+                </div>
+
+            </section>
+
+            <section class="table-section">
+
+                <div class="table-card">
+
+                    <h2>Recent Users</h2>
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Name</th>
+                                <th>Status</th>
+                                <th>Country</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>John Smith</td>
+                                <td>🟢 Active</td>
+                                <td>USA</td>
+                            </tr>
+
+                            <tr>
+                                <td>Maria Lopez</td>
+                                <td>🟢 Active</td>
+                                <td>Spain</td>
+                            </tr>
+
+                            <tr>
+                                <td>Alex Brown</td>
+                                <td>🔴 Offline</td>
+                                <td>Canada</td>
+                            </tr>
+
+                            <tr>
+                                <td>Sarah Wilson</td>
+                                <td>🟢 Active</td>
+                                <td>UK</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <section class="activity-section">
+
+                <div class="activity-card">
+
+                    <h2>Recent Activity</h2>
+
+                    <ul>
+
+                        <li>🟢 New user registered</li>
+                        <li>📦 Order #854 completed</li>
+                        <li>💳 Subscription renewed</li>
+                        <li>🔴 Payment failed</li>
+                        <li>👤 New customer joined</li>
+
+                    </ul>
+
+                </div>
+
+            </section>
+
+            <section class="kpi-section">
+
+                <div class="kpi-card">
+
+                    <h2>Performance Metrics</h2>
+
+                    <div class="kpi-item">
+
+                        <span>Sales Target</span>
+
+                        <span>82%</span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div class="progress-fill sales"></div>
+
+                    </div>
+
+                    <div class="kpi-item">
+
+                        <span>User Growth</span>
+
+                        <span>70%</span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div class="progress-fill users"></div>
+
+                    </div>
+
+                    <div class="kpi-item">
+
+                        <span>Revenue Goal</span>
+
+                        <span>95%</span>
+
+                    </div>
+
+                    <div class="progress-bar">
+
+                        <div class="progress-fill revenue"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="notifications-section">
+
+    <div class="notifications-card">
+
+        <h2>🔔 Notifications</h2>
+
+        <div class="notification-item">
+            <span>🟢</span>
+            <p>New sale completed</p>
+        </div>
+
+        <div class="notification-item">
+            <span>👤</span>
+            <p>New user registered</p>
+        </div>
+
+        <div class="notification-item">
+            <span>📈</span>
+            <p>Monthly target reached</p>
+        </div>
+
+        <div class="notification-item">
+            <span>💳</span>
+            <p>Subscription renewed</p>
+        </div>
+
+    </div>
+
+    <section class="region-section">
+
+    <div class="region-card">
+
+        <h2>Revenue by Region</h2>
+
+        <canvas id="regionChart"></canvas>
+
+    </div>
+
+</section>
+
+</section>
+
+<footer class="footer">
+
+    <p>
+        NovaDashboard © 2026
+    </p>
+
+    <p>
+        Built with HTML, CSS & JavaScript
+    </p>
+
+</footer>
+
+        </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="app.js"></script>
+
+</body>
+
+</html>
