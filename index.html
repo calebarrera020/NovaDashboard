@@ -10,7 +10,33 @@
         content="width=device-width, initial-scale=1.0"
     >
 
+    <meta
+        name="description"
+        content="NovaDashboard: panel de ejemplo con métricas, gráficos y actividad reciente."
+    >
+
+    <meta
+        name="theme-color"
+        content="#0f172a"
+    >
+
     <title>NovaDashboard</title>
+
+    <link
+        rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>"
+    >
+
+    <script>
+        // Aplica el tema guardado antes de pintar para evitar el parpadeo.
+        try {
+            if (localStorage.getItem("nova-theme") === "light") {
+                document.documentElement.classList.add("light-mode");
+            }
+        } catch (error) {
+            /* Sin almacenamiento disponible: se usa el tema oscuro. */
+        }
+    </script>
 
     <link
         rel="stylesheet"
@@ -23,42 +49,70 @@
 
     <div class="container">
 
-        <aside class="sidebar">
+        <aside class="sidebar" id="sidebar">
 
-            <button id="menuToggle">
-                  ☰
-            </button>
+            <div class="sidebar-head">
 
-            <h2>NovaDashboard</h2>
+                <h2>NovaDashboard</h2>
 
-            <ul>
+                <button
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="true"
+                    aria-controls="sidebarNav"
+                >
+                    ☰
+                </button>
 
-                <li>
-    <span>🏠</span>
-    <span class="menu-text">Dashboard</span>
-</li>
+            </div>
 
-<li>
-    <span>📊</span>
-    <span class="menu-text">Analytics</span>
-</li>
+            <nav
+                class="sidebar-nav"
+                id="sidebarNav"
+                aria-label="Main navigation"
+            >
 
-<li>
-    <span>👥</span>
-    <span class="menu-text">Users</span>
-</li>
+                <ul>
 
-<li>
-    <span>💰</span>
-    <span class="menu-text">Revenue</span>
-</li>
+                    <li>
+                        <button class="nav-item active" type="button" data-scroll="dashboard">
+                            <span aria-hidden="true">🏠</span>
+                            <span class="menu-text">Dashboard</span>
+                        </button>
+                    </li>
 
-<li>
-    <span>⚙️</span>
-    <span class="menu-text">Settings</span>
-</li>
+                    <li>
+                        <button class="nav-item" type="button" data-scroll="analytics">
+                            <span aria-hidden="true">📊</span>
+                            <span class="menu-text">Analytics</span>
+                        </button>
+                    </li>
 
-            </ul>
+                    <li>
+                        <button class="nav-item" type="button" data-scroll="users">
+                            <span aria-hidden="true">👥</span>
+                            <span class="menu-text">Users</span>
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="nav-item" type="button" data-scroll="revenue">
+                            <span aria-hidden="true">💰</span>
+                            <span class="menu-text">Revenue</span>
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="nav-item" type="button" data-scroll="footer">
+                            <span aria-hidden="true">⚙️</span>
+                            <span class="menu-text">Settings</span>
+                        </button>
+                    </li>
+
+                </ul>
+
+            </nav>
 
         </aside>
 
@@ -71,65 +125,91 @@
                 <div class="search-box">
 
                     <input
-                        type="text"
+                        id="searchInput"
+                        type="search"
                         placeholder="Search dashboard..."
+                        aria-label="Search dashboard"
+                        autocomplete="off"
                     >
+
+                    <p
+                        id="searchStatus"
+                        class="search-status"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
 
                 </div>
 
                 <div class="topbar-right">
 
-    <div class="user-profile">
+                    <div class="user-profile">
 
-        <span class="avatar">
-            👨‍💻
-        </span>
+                        <span class="avatar" aria-hidden="true">
+                            👨‍💻
+                        </span>
 
-        <span>
-            Caleb
-        </span>
+                        <span>
+                            Caleb
+                        </span>
 
-    </div>
+                    </div>
 
-    <button id="themeToggle">
-        🌙 Dark Mode
-    </button>
+                    <button
+                        id="themeToggle"
+                        type="button"
+                        aria-pressed="false"
+                        aria-label="Switch to light mode"
+                    >
+                        <span id="themeLabel">☀️ Light Mode</span>
+                    </button>
 
-</div>
+                </div>
 
             </header>
 
-            <section class="cards">
+            <section class="cards" id="dashboard" aria-label="Key metrics">
 
                 <div class="card">
                     <h3>💰 Total Revenue</h3>
-                    <p id="revenue">24500</p>
+                    <p id="revenue" data-count="24500">24500</p>
                 </div>
 
                 <div class="card">
                     <h3>👥 Users</h3>
-                    <p id="users">1245</p>
+                    <p id="users" data-count="1245">1245</p>
                 </div>
 
                 <div class="card">
                     <h3>📦 Orders</h3>
-                    <p id="orders">854</p>
+                    <p id="orders" data-count="854">854</p>
                 </div>
 
                 <div class="card">
                     <h3>📈 Growth</h3>
-                    <p id="growth">18%</p>
+                    <p id="growth" data-count="18" data-suffix="%">18%</p>
                 </div>
 
             </section>
 
-            <section class="chart-container">
+            <section class="chart-container" id="analytics" aria-label="Charts">
 
                 <div class="chart-card">
 
                     <h2>Monthly Sales</h2>
 
-                    <canvas id="salesChart"></canvas>
+                    <div class="chart-body">
+
+                        <canvas
+                            id="salesChart"
+                            role="img"
+                            aria-label="Monthly sales from January to June, growing from 1,200 to 5,100"
+                        >
+                            Monthly sales: January 1,200; February 1,900; March 3,000;
+                            April 2,500; May 4,200; June 5,100.
+                        </canvas>
+
+                    </div>
 
                 </div>
 
@@ -137,13 +217,23 @@
 
                     <h2>Device Usage</h2>
 
-                    <canvas id="deviceChart"></canvas>
+                    <div class="chart-body">
+
+                        <canvas
+                            id="deviceChart"
+                            role="img"
+                            aria-label="Device usage: desktop 58 percent, mobile 32 percent, tablet 10 percent"
+                        >
+                            Device usage: desktop 58%, mobile 32%, tablet 10%.
+                        </canvas>
+
+                    </div>
 
                 </div>
 
             </section>
 
-            <section class="table-section">
+            <section class="table-section" id="users" aria-label="Recent users">
 
                 <div class="table-card">
 
@@ -151,13 +241,15 @@
 
                     <table>
 
+                        <caption class="sr-only">Recent users and their status</caption>
+
                         <thead>
 
                             <tr>
 
-                                <th>Name</th>
-                                <th>Status</th>
-                                <th>Country</th>
+                                <th scope="col">Name</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Country</th>
 
                             </tr>
 
@@ -197,7 +289,7 @@
 
             </section>
 
-            <section class="activity-section">
+            <section class="activity-section" aria-label="Recent activity">
 
                 <div class="activity-card">
 
@@ -217,7 +309,7 @@
 
             </section>
 
-            <section class="kpi-section">
+            <section class="kpi-section" id="revenue" aria-label="Performance metrics">
 
                 <div class="kpi-card">
 
@@ -231,9 +323,16 @@
 
                     </div>
 
-                    <div class="progress-bar">
+                    <div
+                        class="progress-bar"
+                        role="progressbar"
+                        aria-label="Sales target"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="82"
+                    >
 
-                        <div class="progress-fill sales"></div>
+                        <div class="progress-fill sales" aria-hidden="true"></div>
 
                     </div>
 
@@ -245,9 +344,16 @@
 
                     </div>
 
-                    <div class="progress-bar">
+                    <div
+                        class="progress-bar"
+                        role="progressbar"
+                        aria-label="User growth"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="70"
+                    >
 
-                        <div class="progress-fill users"></div>
+                        <div class="progress-fill users" aria-hidden="true"></div>
 
                     </div>
 
@@ -259,9 +365,16 @@
 
                     </div>
 
-                    <div class="progress-bar">
+                    <div
+                        class="progress-bar"
+                        role="progressbar"
+                        aria-label="Revenue goal"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                        aria-valuenow="95"
+                    >
 
-                        <div class="progress-fill revenue"></div>
+                        <div class="progress-fill revenue" aria-hidden="true"></div>
 
                     </div>
 
@@ -269,67 +382,81 @@
 
             </section>
 
-            <section class="notifications-section">
+            <section class="notifications-section" aria-label="Notifications">
 
-    <div class="notifications-card">
+                <div class="notifications-card">
 
-        <h2>🔔 Notifications</h2>
+                    <h2>🔔 Notifications</h2>
 
-        <div class="notification-item">
-            <span>🟢</span>
-            <p>New sale completed</p>
-        </div>
+                    <div class="notification-item">
+                        <span aria-hidden="true">🟢</span>
+                        <p>New sale completed</p>
+                    </div>
 
-        <div class="notification-item">
-            <span>👤</span>
-            <p>New user registered</p>
-        </div>
+                    <div class="notification-item">
+                        <span aria-hidden="true">👤</span>
+                        <p>New user registered</p>
+                    </div>
 
-        <div class="notification-item">
-            <span>📈</span>
-            <p>Monthly target reached</p>
-        </div>
+                    <div class="notification-item">
+                        <span aria-hidden="true">📈</span>
+                        <p>Monthly target reached</p>
+                    </div>
 
-        <div class="notification-item">
-            <span>💳</span>
-            <p>Subscription renewed</p>
-        </div>
+                    <div class="notification-item">
+                        <span aria-hidden="true">💳</span>
+                        <p>Subscription renewed</p>
+                    </div>
 
-    </div>
+                </div>
 
-    <section class="region-section">
+            </section>
 
-    <div class="region-card">
+            <section class="region-section" aria-label="Revenue by region">
 
-        <h2>Revenue by Region</h2>
+                <div class="region-card">
 
-        <canvas id="regionChart"></canvas>
+                    <h2>Revenue by Region</h2>
 
-    </div>
+                    <div class="chart-body region-chart-body">
 
-</section>
+                        <canvas
+                            id="regionChart"
+                            role="img"
+                            aria-label="Revenue by region: North America 45,000; Europe 32,000; Asia 28,000; Latin America 18,000"
+                        >
+                            Revenue by region: North America 45,000; Europe 32,000;
+                            Asia 28,000; Latin America 18,000.
+                        </canvas>
 
-</section>
+                    </div>
 
-<footer class="footer">
+                </div>
 
-    <p>
-        NovaDashboard © 2026
-    </p>
+            </section>
 
-    <p>
-        Built with HTML, CSS & JavaScript
-    </p>
+            <footer class="footer" id="footer">
 
-</footer>
+                <p>
+                    NovaDashboard © 2026
+                </p>
+
+                <p>
+                    Built with HTML, CSS &amp; JavaScript
+                </p>
+
+            </footer>
 
         </main>
 
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script
+        src="https://cdn.jsdelivr.net/npm/chart.js@4.5.0/dist/chart.umd.min.js"
+        defer
+    ></script>
 
-    <script src="app.js"></script>
+    <script src="app.js" defer></script>
 
 </body>
 
